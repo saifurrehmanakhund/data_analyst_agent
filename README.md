@@ -5,7 +5,7 @@ A lightweight orchestration layer that chains two existing LangGraph projects in
 1. **`data-cleaning-agent`**: LLM-driven data cleaning
 2. **`eda-workflow`**: automated first-pass exploratory data analysis
 
-Flow: **raw CSV → PII guardrail → clean data → EDA report**
+Flow: **raw CSV → PII guardrail → clean data → EDA report** (with early exits to `END` if PII is flagged or cleaning fails)
 
 ## Why this project exists
 
@@ -58,8 +58,8 @@ data-analyst-agent/
 └── README.md
 ```
 
-- **`orchestrator.py`** — Student version with TODOs to complete.
-- **`orchestrator_reference.py`** — Complete solution for reference.
+- **`orchestrator.py`** — Main orchestrator implementation (PII check, cleaning, conditional routing, EDA).
+- **`orchestrator_reference.py`** — Reference implementation with the same end-to-end graph behavior.
 - **`guardrails.py`** — PII column detection guardrail.
 
 ## Graph visualization
